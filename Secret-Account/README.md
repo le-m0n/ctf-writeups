@@ -63,16 +63,39 @@ The username history provides an older name associated with the account. This is
 
 ![Roblox profile](./screenshots/09-roblox-profile.png)
 
-## 7. Search the Previous Username on Instagram
+## 7. Identify the Secret Instagram Account
 
-The previous Roblox username is then searched on Instagram. This leads to a separate account matching the challenge's description of a secret Instagram account.
+The previous Roblox username was searched on Instagram, leading to an account with the username `iprotecthyrule`.
 
-The account bio confirms the discovery and displays the flag directly. The flag is reproduced below.
+The account's bio contains the description **"my secret account"**, confirming that it matches the challenge objective.
+
+The profile also contains a post, providing additional visual evidence of the account.
+
+![Secret Instagram profile](./screenshots/10-secret-instagram-profile.png)
+
+## 8. Retrieve the Flag
+
+The account's bio explicitly displays the flag:
+
+![Flag displayed in Instagram bio](./screenshots/11-secret-account-flag.png)
+
+The recovered flag is:
+
+`uiuctf{h1dd3n_byru13_acc0unt_0x7A3D1986}`
+
+## 9. Flag Submission
+
+The recovered flag was submitted to the UIUCTF challenge platform.
+
+The platform confirmed that the flag was correct and that the challenge had been successfully solved.
+
+![UIUCTF flag accepted](./screenshots/12-uiuctf-flag-accepted.png)
 
 ## Flag
 
 ```text
 uiuctf{h1dd3n_byru13_acc0unt_0x7A3D1986}
+
 ```
 
 ## Tools & Platforms
