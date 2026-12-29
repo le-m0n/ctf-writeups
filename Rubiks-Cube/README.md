@@ -4,6 +4,7 @@
 |---|---|
 | Competition | Brunner CTF 2026 |
 | Category | Forensics |
+| Challenge Authors | Vincent |
 | Difficulty | Medium |
 | Tools | Wireshark, CyberChef, Microsoft Excel |
 
