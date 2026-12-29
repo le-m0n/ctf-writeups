@@ -4,9 +4,7 @@
 |---|---|
 | Competition | Brunner CTF 2026 |
 | Category | Forensics |
-| Points | 100 |
 | Difficulty | Medium |
-| Status | Solved |
 | Tools | Wireshark, CyberChef, Microsoft Excel |
 
 ## Challenge Description
@@ -21,6 +19,7 @@
 
 The challenge provides a `.pcapng` file containing recorded traffic from a smart Rubik's Cube. The objective is to identify the cube's moves from the captured communication and convert them into standard Rubik's Cube notation.
 
+
 ## 1. Start with the `.pcapng` File
 
 The challenge provides a `.pcapng` file, which is a recording of network or device traffic.
@@ -28,6 +27,7 @@ The challenge provides a `.pcapng` file, which is a recording of network or devi
 The file is opened in Wireshark. The Protocol column is checked first to identify how the smart cube communicates. Since the device could use different communication methods, such as Bluetooth or Wi-Fi, checking the protocols helps narrow down the investigation.
 
 ![Initial packet capture](./screenshots/03-initial-packet-capture.png)
+
 
 ## 2. First Clue: Bluetooth and ATT
 
@@ -38,6 +38,7 @@ ATT stands for **Attribute Protocol**. It is used by Bluetooth Low Energy (BLE) 
 The capture also contains packets such as `HCI_MON` and `HCI_EVT`. These mainly contain Bluetooth-level information, including connection events and device-management details. The investigation therefore focuses on `BTATT`, where BLE attribute data is exchanged.
 
 ![Bluetooth ATT traffic](./screenshots/06-att-notification-traffic.png)
+
 
 ## 3. Find the Busy Handle
 
@@ -54,6 +55,7 @@ The packets on this handle are identified as **Handle Value Notifications**.
 A handle that repeatedly sends notifications while the cube is being used is a strong candidate for live cube-state information. The phone needs to receive updates when the cube's state changes, so this repeated notification stream is worth investigating.
 
 ![Handle value notifications](./screenshots/07-handle-value-notification.png)
+
 
 ## 4. Filter Down to the Interesting Packets
 
@@ -74,6 +76,7 @@ Applying the filter reduces the large capture to approximately **31 displayed pa
 
 ![Wireshark display filter](./screenshots/08-wireshark-display-filter.png)
 
+
 ## 5. Find Out What Device Is Being Used
 
 The Bluetooth information reveals the device name:
@@ -92,6 +95,7 @@ The `QY-QYSC` name suggests a QiYi Smart Cube. This identification is important 
 
 ![Bluetooth device details](./screenshots/10-bluetooth-device-details.png)
 
+
 ## 6. The Data Looks Encrypted
 
 The payload does not contain readable Rubik's Cube moves such as `R`, `U`, or `F`. Instead, it appears as a long hexadecimal string.
@@ -108,6 +112,7 @@ The next step is to check whether the known QiYi Smart Cube protocol uses encryp
 
 ![Encrypted payload](./screenshots/12-qiyi-device-identification.png)
 
+
 ## 7. Search for the QiYi Protocol
 
 Research into the QiYi Smart Cube protocol identifies the encryption method as **AES-128-ECB**.
@@ -119,6 +124,7 @@ Identifying the device earlier makes this step much easier: instead of testing e
 ![QiYi device search](./screenshots/11-qiyi-device-search.png)
 
 ![QiYi protocol reference](./screenshots/13-qiyi-protocol-reference.png)
+
 
 ## 8. Decrypt One Packet in CyberChef
 
@@ -146,6 +152,7 @@ A result matching the expected packet structure is evidence that the decryption 
 
 ![CyberChef AES Decrypt settings and output](./screenshots/14-cyberchef-aes-decrypt.png)
 
+
 ## 9. Find the Move
 
 The CubeState packet contains several fields, but the current move is stored at **byte offset 34**.
@@ -167,6 +174,7 @@ Byte offset 34 uses zero-based counting. This means offset `34` refers to the 35
 The protocol implementation used for this analysis describes the CubeState message and its current-move field.
 
 ![CyberChef byte extraction](./screenshots/15-cyberchef-byte-extraction.png)
+
 
 ## 10. Extract the Moves from All 30 Packets
 
@@ -200,6 +208,7 @@ The first packet is excluded because it is a connection handshake rather than a 
 
 The filtered capture contains approximately 31 packets: one initial handshake and 30 relevant move notifications. The handshake is excluded, leaving the 30 move packets for decoding.
 
+
 ## 11. Translate the Move Numbers
 
 The QiYi protocol provides the mapping between hexadecimal values and standard Rubik's Cube notation:
@@ -227,6 +236,7 @@ The move notation reference is shown below.
 
 ![QiYi move notation reference](./screenshots/20-qiyi-move-notation-reference.png)
 
+
 ## 12. Clean Up the Sequence and Build the Flag
 
 Once all 30 move values have been translated, the sequence must be formatted according to the challenge instructions.
@@ -246,6 +256,7 @@ The final sequence is then wrapped in `brunner{}`.
 
 ![Flag formatting](./screenshots/23-flag-formatting.png)
 
+
 ## Flag
 
 ```text
@@ -253,6 +264,7 @@ brunner{F2_U2_B'_R2_B'_L_D2_R_F2_U_B2_D_R2_B2_D'_B2_U_F2_U_B}
 ```
 
 ![Challenge cleared](./screenshots/24-challenge-cleared.png)
+
 
 ## Tools Used
 
@@ -262,8 +274,9 @@ brunner{F2_U2_B'_R2_B'_L_D2_R_F2_U_B2_D_R2_B2_D'_B2_U_F2_U_B}
 | CyberChef | Decrypt the QiYi payload and extract the move byte |
 | Microsoft Excel | Map hexadecimal values to move notation, shorten the sequence, and format the flag |
 
+
 ## References
 
 - [Brunner CTF 2026 – Rubik's Cube](https://global.brunnerctf.dk/challenges#Rubik's%20Cube-171)
-- QiYi Smart Cube protocol implementation: **add the exact source URL used during the analysis**
+- [QiYi Smart Cube protocol implementation](https://github.com/simonkellly/qysc-web/blob/main/src/protocol.ts)
 
