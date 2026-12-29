@@ -2,11 +2,9 @@
 
 | Challenge Information | Details |
 |---|---|
-| Competition | Not specified in the available challenge material |
+| Competition | IBOH 2026 |
 | Category | OSINT |
-| Points | 1000 |
 | Challenge Author | @d7yc |
-| Status | Solved |
 | Tools | Google Lens, Google Search, Google Maps, Instagram |
 
 ## Challenge Description
@@ -116,4 +114,4 @@ Sea Beast
 
 ## Privacy Note
 
-This write-up minimizes personal identifiers. The adult's full name and social-media handle are omitted. The child's face and name are not included, and the evidence image is cropped to show only the relevant favourite-movie field. No AI-generated or reconstructed screenshots are used.
+This write-up minimizes personal identifiers. The adult's full name and social-media handle are omitted. The child's face and name are not included, and the evidence image is cropped to show only the relevant favourite-movie field.
